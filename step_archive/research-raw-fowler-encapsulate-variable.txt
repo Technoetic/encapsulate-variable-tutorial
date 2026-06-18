@@ -1,0 +1,21 @@
+source: https://refactoring.com/catalog/encapsulateVariable.html
+captured_at: 2026-06-15T13:35:59.918Z
+
+Catalog
+part of martinfowler.com
+ 
+Encapsulate Variable
+
+How do I access the web edition?
+
+let defaultOwner = {firstName: “Martin”, lastName: “Fowler”};
+
+
+let defaultOwnerData = {firstName: “Martin”, lastName: “Fowler”};
+export function defaultOwner()       {return defaultOwnerData;}
+export function setDefaultOwner(arg) {defaultOwnerData = arg;}
+
+
+aliases Self-Encapsulate Field, Encapsulate Field
+
+© Martin Fowler | Disclosures

@@ -1,0 +1,233 @@
+.app-shell {
+  min-height: 100vh;
+}
+
+.top-bar {
+  position: sticky;
+  top: var(--space-0);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+  background: color-mix(in oklch, var(--color-surface) 86%, var(--color-canvas));
+  box-shadow: 0 10px 30px var(--color-shadow);
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: var(--space-0);
+}
+
+.brand-mark__symbol {
+  display: grid;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  place-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-2);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-weight: 800;
+}
+
+.brand-mark p,
+.brand-mark span,
+.top-bar__status span {
+  margin: var(--space-0);
+}
+
+.brand-mark p {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.brand-mark span,
+.top-bar__status span {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.top-bar__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.app-shell__body {
+  display: grid;
+  grid-template-columns: 232px minmax(var(--space-0), 1fr);
+  gap: var(--space-4);
+  width: min(1440px, 100%);
+  margin: var(--space-0) auto;
+  padding: var(--space-4);
+}
+
+.stage-nav {
+  position: sticky;
+  top: 92px;
+  display: grid;
+  align-self: start;
+  gap: var(--space-2);
+}
+
+.lab {
+  display: grid;
+  gap: var(--space-4);
+  min-width: var(--space-0);
+}
+
+.hero-band {
+  display: grid;
+  grid-template-columns: minmax(var(--space-0), 1fr) 240px;
+  gap: var(--space-4);
+  align-items: end;
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-3);
+  background:
+    linear-gradient(135deg, var(--color-surface-raised), var(--color-accent-soft));
+  box-shadow: 0 24px 70px var(--color-shadow);
+}
+
+.hero-band__copy {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.hero-band__eyebrow,
+.section-heading__eyebrow {
+  margin: var(--space-0);
+  color: var(--color-accent-strong);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.hero-band__title {
+  max-width: 760px;
+  margin: var(--space-0);
+  font-size: 4rem;
+  line-height: 1.03;
+  letter-spacing: 0;
+}
+
+.hero-band__summary {
+  max-width: 720px;
+  margin: var(--space-0);
+  color: var(--color-muted);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.hero-band__progress {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-2);
+  background: var(--color-surface);
+}
+
+.hero-band__progress span {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.hero-band__progress strong {
+  font-size: 1.5rem;
+}
+
+.lab__workspace {
+  display: grid;
+  grid-template-columns: var(--control-width) minmax(var(--space-0), 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.control-panel,
+.visual-stage,
+.mission-board,
+.case-strip__item {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-2);
+  background: var(--color-surface);
+  box-shadow: 0 16px 42px var(--color-shadow);
+}
+
+.control-panel {
+  display: grid;
+  gap: var(--space-3);
+  align-self: start;
+  padding: var(--space-3);
+}
+
+.visual-stage {
+  min-height: var(--stage-min-height);
+  overflow: hidden;
+}
+
+.case-strip,
+.mission-board__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(var(--space-0), 1fr));
+  gap: var(--space-3);
+}
+
+@media (width <= 1040px) {
+  .app-shell__body {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-nav {
+    position: static;
+    grid-template-columns: repeat(5, minmax(var(--space-0), 1fr));
+  }
+
+  .lab__workspace,
+  .hero-band {
+    grid-template-columns: 1fr;
+  }
+
+  .case-strip,
+  .mission-board__grid {
+    grid-template-columns: repeat(2, minmax(var(--space-0), 1fr));
+  }
+}
+
+@media (width <= 720px) {
+  .top-bar {
+    position: static;
+    align-items: flex-start;
+    padding: var(--space-3);
+  }
+
+  .brand-mark span {
+    display: none;
+  }
+
+  .app-shell__body {
+    padding: var(--space-3);
+  }
+
+  .stage-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-band {
+    padding: var(--space-4);
+  }
+
+  .hero-band__title {
+    font-size: 2.25rem;
+  }
+
+  .case-strip,
+  .mission-board__grid {
+    grid-template-columns: 1fr;
+  }
+}

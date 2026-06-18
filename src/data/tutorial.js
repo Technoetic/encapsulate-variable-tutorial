@@ -1,0 +1,146 @@
+export const tutorialMeta = {
+  title: "Encapsulate Variable Studio",
+  subtitle: "값을 직접 만지던 화면들 사이에 안전한 창구를 세우는 리팩토링",
+  learnerPromise: "코드 없이, 앱의 상태 흐름을 손으로 바꾸며 이해한다.",
+  sourceNotes: [
+    {
+      label: "Fowler catalog",
+      url: "https://refactoring.com/catalog/encapsulateVariable.html",
+      takeaway: "공유 값을 직접 노출하지 않고 읽기/변경 통로를 세운다.",
+    },
+    {
+      label: "Awwwards interactive",
+      url: "https://www.awwwards.com/websites/web-interactive/",
+      takeaway: "작은 조작, 즉각적인 변화, 이야기형 흐름을 결합한다.",
+    },
+    {
+      label: "MDN tabs and progress",
+      url: "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tab_role",
+      takeaway: "키보드 이동과 상태 알림을 명확히 둔다.",
+    },
+  ],
+};
+
+export const appCases = [
+  {
+    id: "messenger",
+    name: "메신저 프로필",
+    short: "친구 목록과 채팅방이 같은 별명을 바라본다.",
+    directProblem: "한 화면이 별명을 임의로 바꾸면 다른 화면의 표시가 갑자기 흔들린다.",
+    gatePromise: "프로필 창구가 읽기와 변경을 기록하고, 필요한 화면에 같은 기준으로 알려준다.",
+    accent: "mint",
+  },
+  {
+    id: "shop",
+    name: "쇼핑 장바구니",
+    short: "상품 카드, 결제 바, 쿠폰 안내가 같은 합계를 본다.",
+    directProblem: "합계를 직접 건드리는 화면이 많아지면 할인 규칙이 엉킨다.",
+    gatePromise: "장바구니 창구가 합계 변경을 한 곳에서 계산하고 검증한다.",
+    accent: "gold",
+  },
+  {
+    id: "delivery",
+    name: "배달 상태",
+    short: "지도, 알림, 주문 내역이 같은 상태를 공유한다.",
+    directProblem: "누군가 상태를 바로 바꾸면 알림 순서와 지도 표시가 어긋난다.",
+    gatePromise: "상태 창구가 단계 순서를 확인하고 화면마다 안전한 복사본을 건넨다.",
+    accent: "coral",
+  },
+  {
+    id: "streaming",
+    name: "스트리밍 설정",
+    short: "홈, 플레이어, 추천 화면이 같은 선호도를 참고한다.",
+    directProblem: "추천 화면이 선호도를 직접 바꾸면 플레이어 경험이 예측하기 어려워진다.",
+    gatePromise: "설정 창구가 변경 이유를 모아 다음 추천에 천천히 반영한다.",
+    accent: "blue",
+  },
+];
+
+export const stages = [
+  {
+    id: "sense",
+    eyebrow: "1",
+    title: "값이 여기저기 만져질 때",
+    shortTitle: "흩어진 손",
+    summary: "공유 값을 여러 화면이 직접 만지면 어디서 흔들렸는지 찾기 어렵다.",
+    actionLabel: "흔들림 보기",
+    visualMode: "chaos",
+    focus: "직접 접근의 위험을 감각으로 본다.",
+    check: "한 화면의 손길이 전체 앱 감각을 바꾼다는 점을 느꼈다.",
+  },
+  {
+    id: "gate",
+    eyebrow: "2",
+    title: "읽기와 변경의 창구 세우기",
+    shortTitle: "창구 만들기",
+    summary: "값을 바로 만지지 않고, 읽는 문과 바꾸는 문을 통해 움직이게 한다.",
+    actionLabel: "창구 켜기",
+    visualMode: "gate",
+    focus: "통로가 생기면 변경 이유가 한 곳에 모인다.",
+    check: "읽기와 변경을 같은 창구로 보내야 한다는 점을 이해했다.",
+  },
+  {
+    id: "copy",
+    eyebrow: "3",
+    title: "빌려간 값이 원본을 다치게 하지 않기",
+    shortTitle: "복사 보호",
+    summary: "밖으로 내보낼 때는 원본 대신 안전한 사본을 건네 부작용을 줄인다.",
+    actionLabel: "사본 건네기",
+    visualMode: "copy",
+    focus: "보는 것과 바꾸는 것을 분리한다.",
+    check: "사본을 건네면 밖의 실험이 원본을 흔들지 않는다.",
+  },
+  {
+    id: "rules",
+    eyebrow: "4",
+    title: "새 규칙을 한 곳에 붙이기",
+    shortTitle: "규칙 붙이기",
+    summary: "검증, 기록, 알림 같은 규칙은 창구에 붙일수록 관리가 쉬워진다.",
+    actionLabel: "규칙 조립",
+    visualMode: "rules",
+    focus: "창구는 단순한 문이 아니라 규칙을 붙이는 자리다.",
+    check: "규칙이 흩어지지 않고 창구에 모이면 변경이 쉬워진다.",
+  },
+  {
+    id: "mission",
+    eyebrow: "5",
+    title: "대중 앱 상황에 적용하기",
+    shortTitle: "상황 판별",
+    summary: "익숙한 앱 상황에서 직접 만짐과 창구 사용을 구분한다.",
+    actionLabel: "미션 시작",
+    visualMode: "mission",
+    focus: "언제 Encapsulate Variable이 필요한지 판단한다.",
+    check: "직접 만지는 흐름을 창구 흐름으로 바꿔 말할 수 있다.",
+  },
+];
+
+export const missionPrompts = [
+  {
+    id: "nickname",
+    caseId: "messenger",
+    text: "채팅방 화면이 친구 별명을 곧바로 바꾼다.",
+    target: "direct",
+    feedback: "별명 변경은 프로필 창구로 보내야 다른 화면과 기록이 맞는다.",
+  },
+  {
+    id: "cart-total",
+    caseId: "shop",
+    text: "결제 바가 합계 변경 요청을 장바구니 창구로 보낸다.",
+    target: "gate",
+    feedback: "합계 규칙을 창구에 모으면 쿠폰, 세금, 배송비가 같은 기준을 쓴다.",
+  },
+  {
+    id: "delivery-step",
+    caseId: "delivery",
+    text: "알림 화면이 배달 상태를 순서 확인 없이 바꾼다.",
+    target: "direct",
+    feedback: "상태 순서는 창구에서 확인해야 지도와 알림이 어긋나지 않는다.",
+  },
+  {
+    id: "preference",
+    caseId: "streaming",
+    text: "추천 화면이 설정 창구에서 받은 사본으로 화면만 실험한다.",
+    target: "gate",
+    feedback: "사본으로 실험하면 원본 선호도는 보호되고, 반영은 창구가 결정한다.",
+  },
+];

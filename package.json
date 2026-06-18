@@ -1,0 +1,41 @@
+{
+  "name": "encapsulate-variable-tutorial",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --target es2022",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage.enabled true --coverage.provider=v8",
+    "test:c8": "c8 --per-file vitest run",
+    "test:e2e": "playwright test",
+    "lint": "biome check src tests package.json biome.json knip.json stylelint.config.js vite.config.js playwright.config.js && stylelint \"src/**/*.css\"",
+    "format": "biome check --write .",
+    "analyze:dup": "jscpd src tests --min-lines 8 --min-tokens 60",
+    "analyze:deps": "madge src/main.js --extensions js",
+    "analyze:dead": "knip",
+    "analyze:size": "vite build --target es2022"
+  },
+  "dependencies": {
+    "lucide": "^0.468.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@biomejs/biome": "^2.5.0",
+    "@lhci/cli": "^0.15.1",
+    "@playwright/test": "^1.59.0",
+    "@vitest/coverage-v8": "^4.1.9",
+    "c8": "^11.0.0",
+    "jscpd": "^5.0.9",
+    "knip": "^6.16.1",
+    "madge": "^8.0.0",
+    "playwright": "^1.59.0",
+    "rollup-plugin-visualizer": "^6.0.5",
+    "stylelint": "^16.23.1",
+    "stylelint-config-standard": "^39.0.1",
+    "vite": "^8.0.16",
+    "vitest": "^4.1.9"
+  }
+}

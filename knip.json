@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["tests/unit/**/*.test.js", "tests/e2e/**/*.spec.js"],
+  "project": ["src/**/*.js", "tests/**/*.js", "*.js"],
+  "ignoreDependencies": ["@lhci/cli", "rollup-plugin-visualizer"]
+}

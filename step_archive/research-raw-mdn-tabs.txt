@@ -1,0 +1,249 @@
+source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tab_role
+captured_at: 2026-06-15T13:36:17.309Z
+
+Skip to main content
+Skip to search
+HTML
+CSS
+JavaScript
+Web APIs
+All
+Learn
+Tools
+About
+Blog
+Web
+Accessibility
+ARIA
+ARIA reference
+Roles
+tab
+ARIA: tab role
+
+The ARIA tab role indicates an interactive element inside a tablist that, when activated, displays its associated tabpanel.
+
+In this article
+Description
+Example
+Best practices
+Precedence order
+Specifications
+See also
+Description
+
+An element with the tab role controls the visibility of an associated element with the tabpanel role. The common user experience pattern is a group of visual tabs above, or to the side of, a content area, and selecting a different tab changes the content and makes the selected tab more prominent than the other tabs.
+
+Elements with the role tab must either be a child of an element with the tablist role, or have their id as part of the aria-owns property of a tablist. This combination identifies to assistive technology that the element is part of a group of related elements. Some assistive technology will provide a count of the number of tab role elements inside a tablist, and inform users of which tab they currently have targeted. Further, an element with the tab role should contain the aria-controls property identifying a corresponding tabpanel (that has a tabpanel role) by that element's id. When an element with the tabpanel role has focus, or a child of it has focus, that indicates that the connected element with the tab role is the active tab in a tablist.
+
+When elements with the tab role are selected or active they should have their aria-selected attribute set to true. Otherwise, their aria-selected attribute should be set to false. When a single-selectable tablist is selected or active, the hidden attribute of the other tabpanels should be set to true until the user selects the tab associated with that tabpanel. When a multi-selectable tablist is selected or active, its corresponding controlled tabpanel should have its aria-expanded attribute set to true and its hidden attribute set to false, otherwise the reverse.
+
+All descendants are presentational
+
+There are some types of user interface components that, when represented in a platform accessibility API, can only contain text. Accessibility APIs do not have a way of representing semantic elements contained in a tab. To deal with this limitation, browsers, automatically apply role presentation to all descendant elements of any tab element as it is a role that does not support semantic children.
+
+For example, consider the following tab element, which contains a heading.
+
+Because descendants of tab are presentational, the following code is equivalent:
+
+From the assistive technology user's perspective, the heading does not exist since the previous code snippets are equivalent to the following in the accessibility tree:
+
+Associated roles and attributes
+aria-selected
+
+boolean
+
+aria-controls
+
+id of element with tabpanel role
+
+id
+
+content
+
+Keyboard interactions
+Key	Action
+Tab	When focus is outside of the tablist moves focus to the active tab. If focus is on the active tab moves focus to the next element in the keyboard focus order, ideally the active tab's associated tabpanel.
+→	Focuses and optionally activates the next tab in the tab list. If the current tab is the last tab in the tab list it activates the first tab.
+←	Focuses and optionally activates the previous tab in the tab list. If the current tab is the first tab in the tab list it activates the last tab.
+Enter/Space	When a tab has focus, activates the tab, causing its associated panel to be displayed.
+Home	Focuses and optionally activates the first tab in the tab list.
+End	Focuses and optionally activates the last tab in the tab list.
+Delete	When allowed removes the currently selected tab from the tab list.
+Required JavaScript features
+
+Note: While there are ways to build tab-like functionality without JavaScript, there is no substitute combination using only HTML and CSS that will provide the same set of functionality that's required above for accessible tabs with content.
+
+Example
+
+This example combines the role tab with tablist and elements with tabpanel to create an interactive group of tabbed content. Here we are enclosing our group of content in a div, with our tablist having an aria-label which labels it for assistive technology. Each tab is a button with the attributes previously mentioned. The first tab has both tabindex="0" and aria-selected="true" applied. These two attributes must always be coordinated as such—so when another tab is selected, it will then have tabindex="0" and aria-selected="true" applied. All unselected tabs must have aria-selected="false" and tabindex="-1".
+
+All of the tabpanel elements have tabindex="0" to make them tabbable, and all but the currently active one have the hidden attribute. The hidden attribute will be removed when a tabpanel becomes visible with JavaScript.
+
+Note: Setting tabindex on the tab panel is unnecessary if the first element in the tab panel is focusable (such as a link), because tabbing to the link will also start reading the panel's content. However, if there are any panels in the set whose first content element is not focusable, then all tabpanel elements in a tab set should be focusable, so that screen reader users can navigate to the panel content consistently.
+
+There is some basic styling applied that restyles the buttons and changes the z-index of tab elements to give the illusion of it connecting to the tabpanel for active elements, and the illusion that inactive elements are behind the active tabpanel. You need to clearly distinguish the active tab from the inactive tabs, such as thicker borders or larger size.
+
+The user interaction is handled with JavaScript. We first get references to our tablist, all the tab elements inside it, the container of our tabpanel elements, and all the tabpanel elements inside that container. This is based on some assumptions about the structure of our HTML, so if you change the structure, you will need to change this code. If you have multiple tabbed interfaces on a page, you can wrap this code in a function and pass tabsContainer as an argument.
+
+For keyboard interactions, we listen for the keydown event on the tablist. In this demo, we chose to not activate the tab when the user navigates with the arrow keys, but instead only move focus. If you want to display the tab when it receives focus, you can call the showTab() function (defined later) instead of just calling focus() on the new tab.
+
+The tab panel is only activated either by pressing Enter or Space while a tab has focus, or by clicking on a tab. We first define a function showTab() that takes in the tab element to be shown.
+
+Now we can call this function either on a click event or on a keydown event.
+
+Best practices
+
+It is recommended to use a <button> element with the role tab for their built-in functional and accessible features instead, as opposed to needing to add them yourself. For controlling tab key functionality for elements with the role tab, it is recommended to set all non-active elements to tabindex="-1", and to set the active element to tabindex="0".
+
+Precedence order
+
+What are the related properties, and in what order will this attribute or property be read, which property will take precedence over this one, and which property will be overwritten.
+
+Specifications
+Specification
+Accessible Rich Internet Applications (WAI-ARIA)
+# tab
+Unknown specification
+See also
+HTML <button> element
+KeyboardEvent.key
+ARIA tabpanel role
+Help improve MDN
+Learn how to contribute
+
+This page was last modified on Dec 17, 2025 by MDN contributors.
+
+View this page on GitHub • Report a problem with this content
+Accessibility
+Guides
+Information for web authors
+Personalization to help browse safely
+Accessible web applications and widgets
+Keyboard-navigable JavaScript widgets
+Mobile accessibility checklist
+Cognitive accessibility
+Spatial patterns
+Colors and Luminance
+Preventing seizures and physical reactions
+Understanding WCAG
+ARIA
+ARIA guides
+ARIA reference
+Attributes
+Roles
+alert
+alertdialog
+application
+article
+banner
+button
+cell
+checkbox
+columnheader
+combobox
+command
+comment
+complementary
+composite
+contentinfo
+definition
+dialog
+directory
+document
+feed
+figure
+form
+generic
+grid
+gridcell
+group
+heading
+img
+input
+landmark
+link
+list
+listbox
+listitem
+log
+main
+mark
+marquee
+math
+menu
+menubar
+menuitem
+menuitemcheckbox
+menuitemradio
+meter
+navigation
+none
+note
+option
+presentation
+progressbar
+radio
+radiogroup
+range
+region
+roletype
+row
+rowgroup
+rowheader
+scrollbar
+search
+searchbox
+section
+sectionhead
+select
+separator
+slider
+spinbutton
+status
+Structural
+structure
+suggestion
+switch
+tab
+table
+tablist
+tabpanel
+term
+textbox
+timer
+toolbar
+tooltip
+tree
+treegrid
+treeitem
+widget
+window
+
+Your blueprint for a better internet.
+
+MDN
+About
+Blog
+Mozilla careers 
+Advertise with us
+MDN Plus
+Product help 
+Contribute
+MDN Community
+Community resources
+Writing guidelines
+MDN Discord 
+MDN on GitHub 
+Developers
+Web technologies
+Learn web development
+Guides
+Tutorials
+Glossary
+Hacks blog 
+Website Privacy Notice
+Telemetry Settings
+Legal
+Community Participation Guidelines
+
+Portions of this content are ©1998–2026 by individual mozilla.org contributors. Content available under a Creative Commons license.

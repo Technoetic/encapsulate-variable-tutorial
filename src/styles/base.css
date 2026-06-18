@@ -1,0 +1,73 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+body {
+  min-height: 100vh;
+  margin: var(--space-0);
+  background:
+    linear-gradient(180deg, var(--color-canvas) 0%, var(--color-canvas-strong) 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  min-height: var(--touch-target);
+  border: var(--space-0);
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+
+progress {
+  width: 100%;
+  height: var(--space-2);
+  overflow: hidden;
+  border: var(--space-0);
+  border-radius: var(--radius-4);
+  background: var(--color-line);
+}
+
+progress::-webkit-progress-bar {
+  background: var(--color-line);
+}
+
+progress::-webkit-progress-value {
+  background: var(--color-accent);
+}
+
+progress::-moz-progress-bar {
+  background: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    transition-duration: 1ms;
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+  }
+}

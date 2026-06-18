@@ -1,0 +1,32 @@
+[
+  {
+    "id": "fowler-encapsulate-variable",
+    "rawPath": "step_archive\\research-raw-fowler-encapsulate-variable.txt",
+    "shotPath": "step_archive\\screenshots\\research\\fowler-encapsulate-variable.png",
+    "url": "https://refactoring.com/catalog/encapsulateVariable.html"
+  },
+  {
+    "id": "awwwards-interactive",
+    "rawPath": "step_archive\\research-raw-awwwards-interactive.txt",
+    "shotPath": "step_archive\\screenshots\\research\\awwwards-interactive.png",
+    "url": "https://www.awwwards.com/websites/web-interactive/"
+  },
+  {
+    "id": "awwwards-education",
+    "rawPath": "step_archive\\research-raw-awwwards-education.txt",
+    "shotPath": "step_archive\\screenshots\\research\\awwwards-education.png",
+    "url": "https://www.awwwards.com/websites/culture-education/"
+  },
+  {
+    "id": "mdn-tabs",
+    "rawPath": "step_archive\\research-raw-mdn-tabs.txt",
+    "shotPath": "step_archive\\screenshots\\research\\mdn-tabs.png",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tab_role"
+  },
+  {
+    "id": "mdn-progressbar",
+    "rawPath": "step_archive\\research-raw-mdn-progressbar.txt",
+    "shotPath": "step_archive\\screenshots\\research\\mdn-progressbar.png",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/progressbar_role"
+  }
+]
