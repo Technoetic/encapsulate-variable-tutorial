@@ -36,9 +36,14 @@ export function classifyMissionChoice(prompt, choice) {
 
 export function buildSignalLines(accessCount, gateActive) {
   const count = clampAccessCount(accessCount);
-  return Array.from({ length: count }, (_, index) => ({
+  const visibleCount = Math.min(4, count);
+  const crowded = count > visibleCount;
+  const routes = ["top-left", "top-right", "bottom-left", "bottom-right"];
+
+  return Array.from({ length: visibleCount }, (_, index) => ({
     id: `line-${index}`,
-    tension: gateActive ? "soft" : index % 2 === 0 ? "sharp" : "busy",
+    route: routes[index],
+    tension: gateActive ? "soft" : crowded ? "busy" : index % 2 === 0 ? "sharp" : "busy",
   }));
 }
 

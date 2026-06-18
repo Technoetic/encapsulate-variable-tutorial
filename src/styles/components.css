@@ -203,28 +203,35 @@
   inset: var(--space-5);
 }
 
+.flow-map__signals {
+  z-index: 1;
+}
+
+.flow-map__signals svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
 .signal-line {
-  position: absolute;
-  top: calc(16% + (var(--line-index) * 11%));
-  left: 12%;
-  width: 76%;
-  height: 5px;
-  border-radius: var(--radius-4);
-  background: var(--color-line-strong);
-  transform: rotate(calc(-8deg + (var(--line-index) * 3deg)));
-  transform-origin: center;
+  fill: none;
+  stroke: var(--color-line-strong);
+  stroke-linecap: round;
+  stroke-width: 1.1;
+  opacity: 0.95;
+  vector-effect: non-scaling-stroke;
 }
 
 .signal-line--sharp {
-  background: var(--color-danger);
+  stroke: var(--color-danger);
 }
 
 .signal-line--busy {
-  background: var(--color-gold);
+  stroke: var(--color-gold);
 }
 
 .signal-line--soft {
-  background: var(--color-accent);
+  stroke: var(--color-accent);
 }
 
 .value-vault {
@@ -260,6 +267,7 @@
 
 .app-node {
   position: absolute;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: var(--space-2);

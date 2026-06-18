@@ -1,5 +1,5 @@
 import { appCases, stages } from "../data/tutorial.js";
-import { createElement } from "../utils/dom.js";
+import { createElement, createSvgElement } from "../utils/dom.js";
 import {
   buildSignalLines,
   calculateClarity,
@@ -147,14 +147,7 @@ export class VisualLab {
 
   #renderFlowVisual(stage, state, risk, clarity) {
     const lab = state.lab;
-    const lines = buildSignalLines(lab.accessCount, lab.gateActive).map((line, index) =>
-      createElement("span", {
-        className: `signal-line signal-line--${line.tension}`,
-        attributes: {
-          style: `--line-index: ${index};`,
-        },
-      }),
-    );
+    const lines = buildSignalLines(lab.accessCount, lab.gateActive);
 
     const caseNodes = appCases.map((appCase, index) =>
       createElement("article", {
@@ -171,7 +164,10 @@ export class VisualLab {
       createElement("div", {
         className: "flow-map",
         children: [
-          createElement("div", { className: "flow-map__signals", children: lines }),
+          createElement("div", {
+            className: "flow-map__signals",
+            children: [this.#renderSignalLayer(lines)],
+          }),
           createElement("div", {
             className: "value-vault",
             children: [
@@ -202,6 +198,34 @@ export class VisualLab {
         ],
       }),
     ];
+  }
+
+  #renderSignalLayer(lines) {
+    return createSvgElement("svg", {
+      attributes: {
+        viewBox: "0 0 100 100",
+        preserveAspectRatio: "none",
+        "aria-hidden": "true",
+        focusable: "false",
+      },
+      children: lines.map((line) =>
+        createSvgElement("path", {
+          className: `signal-line signal-line--${line.tension}`,
+          attributes: {
+            d: this.#signalPath(line.route),
+          },
+        }),
+      ),
+    });
+  }
+
+  #signalPath(route) {
+    return {
+      "top-left": "M 31 18 C 34 26, 36 32, 40 39",
+      "top-right": "M 69 19 C 66 27, 64 33, 60 39",
+      "bottom-left": "M 31 80 C 35 72, 36 66, 40 61",
+      "bottom-right": "M 69 79 C 65 71, 64 66, 60 61",
+    }[route];
   }
 
   #renderMissionVisual(_state, risk, clarity) {
